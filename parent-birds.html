@@ -285,6 +285,20 @@
         <div class="page-title">
             <h1>Meet the <span>Parents</span></h1>
         </div>
+        <!-- LONGFELLOW & BABE -->
+<div class="parent-card clickable"
+     onclick="openLongfellowBabeModal()">
+
+    <img src="Longfellow and babe.png"
+         alt="Longfellow and Babe"
+         class="main-parent-photo">
+
+    <div class="parent-card-title">
+        <h2>Longfellow Deeds &amp; Babe Bennett</h2>
+        <p>Meet the parents behind some of our babies.</p>
+        <p class="click-text">Click to see their photos &amp; learn more</p>
+    </div>
+</div>
         <!-- JIM & LAUREN -->
         <div class="parent-card clickable"
              onclick="openJimLaurenModal()">
@@ -411,6 +425,55 @@
             <a href="coming-soon.html" class="babies-button">Meet Their Babies</a>
         </div>
     </div>
+    <!-- LONGFELLOW & BABE GALLERY -->
+<div class="parent-modal" id="longfellowBabeModal">
+    <div class="modal-content">
+
+        <span class="close-button"
+              onclick="closeLongfellowBabeModal()">&times;</span>
+
+        <h2>Longfellow Deeds &amp; Babe Bennett</h2>
+
+        <div class="gallery">
+            <button class="gallery-arrow left"
+                    onclick="previousLongfellowBabePhoto()"
+                    aria-label="Previous photo">&#10094;</button>
+
+            <img id="longfellowBabeGalleryImage"
+                 src="Longfellow Deeds.png"
+                 alt="Longfellow Deeds"
+                 class="gallery-image">
+
+            <button class="gallery-arrow right"
+                    onclick="nextLongfellowBabePhoto()"
+                    aria-label="Next photo">&#10095;</button>
+        </div>
+
+        <div class="photo-count" id="longfellowBabePhotoCount">
+            <span class="photo-name">Longfellow Deeds</span> — 1 of 2
+        </div>
+
+        <div class="parent-description">
+            <p>
+                <strong>Longfellow Deeds &amp; Babe Bennett</strong>
+            </p>
+
+            <p>
+                <strong>He's a small-town sweetheart with a big beak.
+                She's a smooth-talking troublemaker who stole his heart—and
+                probably his snacks. Together, they're raising a flock of
+                tiny feathered delinquents.</strong>
+            </p>
+
+            <p>
+                <strong>No $40 billion inheritance, just expensive taste,
+                questionable decisions, and a whole lot of flocking around.</strong>
+            </p>
+        </div>
+
+        <a href="coming-soon.html" class="babies-button">Meet Their Babies</a>
+    </div>
+</div>
     <!-- ROSS & RACHAEL GALLERY -->
     <div class="parent-modal" id="parentModal">
         <div class="modal-content">
@@ -508,6 +571,54 @@
     </div>
 
     <script>
+    // LONGFELLOW & BABE PHOTOS
+const longfellowBabePhotos = [
+    { src: "Longfellow Deeds.png", name: "Longfellow Deeds" },
+    { src: "Babe Bennett.png", name: "Babe Bennett" }
+];
+
+let currentLongfellowBabePhoto = 0;
+
+function openLongfellowBabeModal() {
+    document.getElementById("longfellowBabeModal").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeLongfellowBabeModal() {
+    document.getElementById("longfellowBabeModal").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+function showLongfellowBabePhoto() {
+    const photo = longfellowBabePhotos[currentLongfellowBabePhoto];
+
+    document.getElementById("longfellowBabeGalleryImage").src = photo.src;
+    document.getElementById("longfellowBabeGalleryImage").alt = photo.name;
+
+    document.getElementById("longfellowBabePhotoCount").innerHTML =
+        '<span class="photo-name">' + photo.name +
+        '</span> — ' + (currentLongfellowBabePhoto + 1) +
+        ' of ' + longfellowBabePhotos.length;
+}
+
+function nextLongfellowBabePhoto() {
+    currentLongfellowBabePhoto =
+        (currentLongfellowBabePhoto + 1) % longfellowBabePhotos.length;
+
+    showLongfellowBabePhoto();
+}
+
+function previousLongfellowBabePhoto() {
+    currentLongfellowBabePhoto =
+        (currentLongfellowBabePhoto - 1 + longfellowBabePhotos.length) %
+        longfellowBabePhotos.length;
+
+    showLongfellowBabePhoto();
+}
+
+document.getElementById("longfellowBabeModal").addEventListener("click", function(event) {
+    if (event.target === this) closeLongfellowBabeModal();
+});
                 // JIM & LAUREN PHOTOS
         const jimLaurenPhotos = [
             { src: "Jim and Lauren parents.png", name: "Jim & Lauren" },
