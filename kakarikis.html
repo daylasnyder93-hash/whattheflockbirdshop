@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Four Kakarikis | What The Flock Bird Shop</title>
+    <title>Kakarikis | What The Flock Bird Shop</title>
 
     <style>
         body {
@@ -14,10 +14,6 @@
             color: white;
             font-family: Arial, sans-serif;
             text-align: center;
-        }
-
-        header {
-            padding: 20px;
         }
 
         .logo {
@@ -49,30 +45,42 @@
             padding: 0 15px;
         }
 
+        .gallery-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .main-photo {
             width: 100%;
             height: 450px;
             object-fit: contain;
         }
 
-        .thumbnails {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .thumbnails img {
-            width: 90px;
-            height: 90px;
-            object-fit: cover;
+        .gallery-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: #a8ff00;
+            border: none;
+            font-size: 35px;
+            padding: 10px 15px;
             cursor: pointer;
-            border: 2px solid transparent;
+            z-index: 2;
         }
 
-        .thumbnails img:hover {
-            border-color: #a8ff00;
+        .gallery-arrow:hover {
+            color: white;
+        }
+
+        .gallery-arrow.left {
+            left: 0;
+        }
+
+        .gallery-arrow.right {
+            right: 0;
         }
 
         .price {
@@ -105,6 +113,11 @@
             .home {
                 left: 105px;
             }
+
+            .gallery-arrow {
+                font-size: 28px;
+                padding: 8px 12px;
+            }
         }
     </style>
 </head>
@@ -115,25 +128,24 @@
     <img src="image1-transparent.png" alt="What The Flock Bird Shop" class="logo">
     <a href="index.html" class="home">Home</a>
 
-    <!-- KAKARIKI GROUP -->
-    <h1>Four Kakarikis</h1>
+    <!-- KAKARIKIS -->
+    <h1>Kakarikis</h1>
 
     <!-- PHOTO GALLERY -->
     <div class="gallery">
-        <img
-            id="mainPhoto"
-            class="main-photo"
-            src="Kaki bunch 2.jpeg"
-            alt="Four Kakarikis"
-        >
+        <div class="gallery-container">
 
-        <div class="thumbnails">
-            <img src="Kaki bunch 2.jpeg" alt="Kakarikis" onclick="showPhoto(this)">
-            <img src="Kaki bunch 1.jpeg" alt="Kakarikis" onclick="showPhoto(this)">
-            <img src="white and blue.jpeg" alt="Blue and white Kakariki" onclick="showPhoto(this)">
-            <img src="younger yellow.jpeg" alt="Yellow Kakariki" onclick="showPhoto(this)">
-            <img src="older yellow.jpeg" alt="Yellow Kakariki" onclick="showPhoto(this)">
-            <img src="blue kaki.jpeg" alt="Blue Kakariki" onclick="showPhoto(this)">
+            <button class="gallery-arrow left" onclick="previousPhoto()">&#10094;</button>
+
+            <img
+                id="mainPhoto"
+                class="main-photo"
+                src="Kaki bunch 2.jpeg"
+                alt="Kakarikis"
+            >
+
+            <button class="gallery-arrow right" onclick="nextPhoto()">&#10095;</button>
+
         </div>
     </div>
 
@@ -143,10 +155,31 @@
     <!-- BACK TO AVAILABLE BIRDS -->
     <a href="birds.html" class="back-button">Back to Available Birds</a>
 
+    <!-- PHOTO GALLERY SCRIPT -->
     <script>
-        function showPhoto(photo) {
-            document.getElementById("mainPhoto").src = photo.src;
-            document.getElementById("mainPhoto").alt = photo.alt;
+        const photos = [
+            "Kaki bunch 2.jpeg",
+            "Kaki bunch 1.jpeg",
+            "white and blue.jpeg",
+            "younger yellow.jpeg",
+            "older yellow.jpeg",
+            "blue kaki.jpeg"
+        ];
+
+        let currentPhoto = 0;
+
+        function showPhoto() {
+            document.getElementById("mainPhoto").src = photos[currentPhoto];
+        }
+
+        function nextPhoto() {
+            currentPhoto = (currentPhoto + 1) % photos.length;
+            showPhoto();
+        }
+
+        function previousPhoto() {
+            currentPhoto = (currentPhoto - 1 + photos.length) % photos.length;
+            showPhoto();
         }
     </script>
 
