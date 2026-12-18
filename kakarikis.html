@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Four Kakarikis | What The Flock Bird Shop</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050505;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        header {
+            padding: 20px;
+        }
+
+        .logo {
+            position: fixed;
+            top: 15px;
+            left: 20px;
+            width: 100px;
+            z-index: 100;
+        }
+
+        .home {
+            position: fixed;
+            top: 25px;
+            left: 135px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 100;
+        }
+
+        h1 {
+            color: #a8ff00;
+            margin-top: 100px;
+        }
+
+        .gallery {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .main-photo {
+            width: 100%;
+            height: 450px;
+            object-fit: contain;
+        }
+
+        .thumbnails {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .thumbnails img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .thumbnails img:hover {
+            border-color: #a8ff00;
+        }
+
+        .price {
+            color: #a8ff00;
+            font-size: 26px;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+
+        .back-button {
+            display: inline-block;
+            background-color: #a8ff00;
+            color: black;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .main-photo {
+                height: 320px;
+            }
+
+            .logo {
+                width: 75px;
+            }
+
+            .home {
+                left: 105px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGO AND HOME -->
+    <img src="image1-transparent.png" alt="What The Flock Bird Shop" class="logo">
+    <a href="index.html" class="home">Home</a>
+
+    <!-- KAKARIKI GROUP -->
+    <h1>Four Kakarikis</h1>
+
+    <!-- PHOTO GALLERY -->
+    <div class="gallery">
+        <img
+            id="mainPhoto"
+            class="main-photo"
+            src="Kaki bunch 2.jpeg"
+            alt="Four Kakarikis"
+        >
+
+        <div class="thumbnails">
+            <img src="Kaki bunch 2.jpeg" alt="Kakarikis" onclick="showPhoto(this)">
+            <img src="Kaki bunch 1.jpeg" alt="Kakarikis" onclick="showPhoto(this)">
+            <img src="white and blue.jpeg" alt="Blue and white Kakariki" onclick="showPhoto(this)">
+            <img src="younger yellow.jpeg" alt="Yellow Kakariki" onclick="showPhoto(this)">
+            <img src="older yellow.jpeg" alt="Yellow Kakariki" onclick="showPhoto(this)">
+            <img src="blue kaki.jpeg" alt="Blue Kakariki" onclick="showPhoto(this)">
+        </div>
+    </div>
+
+    <!-- PRICE -->
+    <p class="price">$400</p>
+
+    <!-- BACK TO AVAILABLE BIRDS -->
+    <a href="birds.html" class="back-button">Back to Available Birds</a>
+
+    <script>
+        function showPhoto(photo) {
+            document.getElementById("mainPhoto").src = photo.src;
+            document.getElementById("mainPhoto").alt = photo.alt;
+        }
+    </script>
+
+</body>
+</html>
