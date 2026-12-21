@@ -11,148 +11,137 @@
 
     <style>
 
-        * {
-            box-sizing: border-box;
-        }
-
         body {
             margin: 0;
-            padding: 0;
-            background-color: #050505;
-            color: white;
             font-family: Arial, sans-serif;
+            background: #050505;
+            color: #050505;
+        }
+
+        .birds-page {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-title h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            color: #a8ff00;
+        }
+
+        .bird-listing {
+            background: #111111;
+            margin-bottom: 60px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .bird-photo {
+            width: 100%;
+            height: 350px;
+            background: #111111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bird-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .bird-info {
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .bird-info h2 {
+            font-size: 36px;
+            margin: 0 0 10px;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .bird-description {
+            font-size: 18px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .contact-button {
+            display: block;
+            width: fit-content;
+            margin: 20px auto 0;
+            padding: 14px 28px;
+            background: #a8ff00;
+            color: #000000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
         }
 
         .home-logo {
             position: fixed;
-            top: 15px;
-            left: 15px;
-            z-index: 1000;
+            top: 20px;
+            left: 20px;
+            width: 120px;
+            z-index: 9999;
+            display: block;
+            cursor: pointer;
+            pointer-events: auto;
         }
 
         .home-logo img {
-            width: 110px;
-            height: auto;
-        }
-
-        .home-logo a {
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
+            width: 100%;
             display: block;
-            margin-top: 5px;
         }
 
-        .birds-page {
-            max-width: 1100px;
-            margin: auto;
-            padding: 120px 20px 60px;
-        }
-
-        .page-title {
-            color: #a8ff00;
+        .home-logo span {
+            display: block;
             text-align: center;
-            font-size: 42px;
-            margin-bottom: 40px;
-        }
-
-        .bird-listing {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 40px;
-            background-color: #111;
-            padding: 30px;
-            border-radius: 12px;
-        }
-
-        .bird-photo {
-            flex: 1;
-            min-width: 280px;
-            text-align: center;
-        }
-
-        .bird-photo img {
-            max-width: 100%;
-            max-height: 500px;
-            border-radius: 10px;
-        }
-
-        .bird-info {
-            flex: 1;
-            min-width: 280px;
-        }
-
-        .bird-info h2 {
-            color: #a8ff00;
-            font-size: 32px;
-            margin-top: 0;
-        }
-
-        .price {
-            color: #a8ff00;
-            font-size: 24px;
+            color: white;
+            font-size: 16px;
             font-weight: bold;
-        }
-
-        .bird-description {
-            font-size: 17px;
-            line-height: 1.7;
-            margin-top: 20px;
-        }
-
-        .contact-button {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 14px 24px;
-            background-color: #a8ff00;
-            color: black;
+            margin-top: -10px;
             text-decoration: none;
-            font-weight: bold;
-            border-radius: 6px;
-            transition: 0.3s;
-        }
-
-        .contact-button:hover {
-            background-color: white;
-        }
-
-        @media (max-width: 700px) {
-            .home-logo img {
-                width: 80px;
-            }
-
-            .birds-page {
-                padding-top: 140px;
-            }
-
-            .page-title {
-                font-size: 32px;
-            }
-
-            .bird-listing {
-                padding: 20px;
-            }
         }
 
     </style>
+
 </head>
+
+<a href="index.html" class="home-logo">
+    <img src="image1-transparent.png" alt="What The Flock Bird Shop">
+    <span>Home</span>
+</a>
 
 <body>
 
-    <div class="home-logo">
-        <a href="index.html">
-            <img src="image1-transparent.png" alt="What The Flock Bird Shop Logo">
-            HOME
-        </a>
-    </div>
-
     <main class="birds-page">
 
-        <h1 class="page-title">Meet DEWEY!</h1>
+        <div class="page-title">
+            <h1>Meet Dewey!</h1>
+        </div>
 
-        <div class="bird-listing">
+        <!-- DEWEY - GREEN CHEEK CONURE -->
+
+        <section class="bird-listing">
 
             <div class="bird-photo">
                 <img src="Green cheek 2.jpeg" alt="Dewey the Green Cheek Conure">
@@ -160,25 +149,21 @@
 
             <div class="bird-info">
 
-                <h2>DEWEY</h2>
+                <h2>Dewey</h2>
 
                 <p class="price">PENDING</p>
 
                 <p class="bird-description">
-                    This baby is on his way to a new family to cause
-                    plenty of mischief! Dewey may be leaving the nest,
-                    but he's sure to keep his new family entertained
-                    with all the love, personality, and little
-                    adventures that come with having a conure.
+                    This baby is on his way to a new family to cause plenty of mischief!
+                    We can't wait for his new family to enjoy all the fun, personality,
+                    and love that comes with having a little green cheek conure.
                 </p>
 
-                <a href="birds.html" class="contact-button">
-                    BACK TO SHOP AVAILABLE BIRDS
-                </a>
+                <a href="birds.html" class="contact-button">BACK TO SHOP AVAILABLE BIRDS</a>
 
             </div>
 
-        </div>
+        </section>
 
     </main>
 
