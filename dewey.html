@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="image1-transparent.png">
+
+    <title>Dewey | What The Flock Bird Shop</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050505;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .home-logo {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 1000;
+        }
+
+        .home-logo img {
+            width: 110px;
+            height: auto;
+        }
+
+        .home-logo a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .birds-page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 120px 20px 60px;
+        }
+
+        .page-title {
+            color: #a8ff00;
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 40px;
+        }
+
+        .bird-listing {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            background-color: #111;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .bird-photo {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+        }
+
+        .bird-photo img {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: 10px;
+        }
+
+        .bird-info {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .bird-info h2 {
+            color: #a8ff00;
+            font-size: 32px;
+            margin-top: 0;
+        }
+
+        .price {
+            color: #a8ff00;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .bird-description {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-top: 20px;
+        }
+
+        .contact-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 24px;
+            background-color: #a8ff00;
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .contact-button:hover {
+            background-color: white;
+        }
+
+        @media (max-width: 700px) {
+            .home-logo img {
+                width: 80px;
+            }
+
+            .birds-page {
+                padding-top: 140px;
+            }
+
+            .page-title {
+                font-size: 32px;
+            }
+
+            .bird-listing {
+                padding: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="home-logo">
+        <a href="index.html">
+            <img src="image1-transparent.png" alt="What The Flock Bird Shop Logo">
+            HOME
+        </a>
+    </div>
+
+    <main class="birds-page">
+
+        <h1 class="page-title">Meet DEWEY!</h1>
+
+        <div class="bird-listing">
+
+            <div class="bird-photo">
+                <img src="Green cheek 2.jpeg" alt="Dewey the Green Cheek Conure">
+            </div>
+
+            <div class="bird-info">
+
+                <h2>DEWEY</h2>
+
+                <p class="price">PENDING</p>
+
+                <p class="bird-description">
+                    This baby is on his way to a new family to cause
+                    plenty of mischief! Dewey may be leaving the nest,
+                    but he's sure to keep his new family entertained
+                    with all the love, personality, and little
+                    adventures that come with having a conure.
+                </p>
+
+                <a href="birds.html" class="contact-button">
+                    BACK TO SHOP AVAILABLE BIRDS
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
